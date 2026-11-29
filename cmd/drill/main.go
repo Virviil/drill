@@ -23,6 +23,7 @@ import (
 
 	"github.com/Virviil/drill/internal/catalog"
 	"github.com/Virviil/drill/internal/core"
+	"github.com/Virviil/drill/internal/doors/aquarium"
 	"github.com/Virviil/drill/internal/doors/drill"
 	"github.com/Virviil/drill/internal/hub"
 	"github.com/Virviil/drill/internal/judge"
@@ -81,6 +82,7 @@ func main() {
 	// Doors, in menu order. Each one migrates its own schema.
 	doors := []hub.Door{
 		drill.NewDoor(drill.Deps{Store: drill.NewStore(st.DB()), Catalog: cat, Queue: queue}),
+		aquarium.NewDoor(),
 	}
 	for _, d := range doors {
 		if m := d.Migrations(); m != nil {
